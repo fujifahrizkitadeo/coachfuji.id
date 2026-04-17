@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuji Fahrizki Tadeo – Professional &amp; Leadership Coach</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0a0a0a',
+            muted: '#666666',
+            subtle: '#999999',
+            pale: '#f5f5f5',
+            card: '#fafafa',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shadow-card {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .shadow-card-hover {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 12px 40px rgba(0, 0, 0, 0.10);
+    }
+
+    /* Case study card hover */
+    .case-card {
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Service card hover */
+    .service-card {
+      transition: background 0.2s ease;
+    }
+
+    .service-card:hover {
+      background: #f0f0f0;
+    }
+
+    /* Gradient text */
+    .grad-text {
+      background: linear-gradient(135deg, #000 0%, #444 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Subtle animated dot */
+    @keyframes pulse-dot {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    .dot-pulse {
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    /* Tag pill */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f0f0;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid #ebebeb;
+      margin: 0;
+    }
+
+    /* ── Glowing Effect ─────────────────────────────────── */
+    .glowing-card {
+      position: relative;
+    }
+
+    .glow-effect {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: 1;
+    }
+
+    .glow-effect::after {
+      content: "";
+      border-radius: inherit;
+      position: absolute;
+      inset: calc(-1 * var(--glow-bw, 1.5px));
+      border: var(--glow-bw, 1.5px) solid transparent;
+      background:
+        radial-gradient(circle, #dd7bbb 10%, transparent 20%),
+        radial-gradient(circle at 40% 40%, #d79f1e 5%, transparent 15%),
+        radial-gradient(circle at 60% 60%, #5a922c 10%, transparent 20%),
+        radial-gradient(circle at 40% 60%, #4c7894 10%, transparent 20%),
+        repeating-conic-gradient(from 236.84deg at 50% 50%,
+          #dd7bbb 0%, #d79f1e 5%, #5a922c 10%, #4c7894 15%, #dd7bbb 20%);
+      background-attachment: fixed;
+      opacity: var(--glow-active, 0);
+      transition: opacity 300ms ease;
+      -webkit-mask-clip: padding-box, border-box;
+      mask-clip: padding-box, border-box;
+      -webkit-mask-composite: xor;
+      mask-composite: intersect;
+      -webkit-mask-image:
+        linear-gradient(#0000, #0000),
+        conic-gradient(from calc((var(--glow-start, 0) - var(--glow-spread, 40)) * 1deg),
+          transparent 0deg, #fff,
+          transparent calc(var(--glow-spread, 40) * 2deg));
+      mask-image:
+        linear-gradient(#0000, #0000),
+        conic-gradient(from calc((var(--glow-start, 0) - var(--glow-spread, 40)) * 1deg),
+          transparent 0deg, #fff,
+          transparent calc(var(--glow-spread, 40) * 2deg));
+    }
+    /* ── Animated Testimonials ── */
+    @keyframes atBounce {
+      0%   { transform: scale(1) rotate(0deg) translateY(0); }
+      40%  { transform: scale(1) rotate(0deg) translateY(-60px); }
+      100% { transform: scale(1) rotate(0deg) translateY(0); }
+    }
+    @keyframes atWordIn {
+      from { filter: blur(10px); opacity: 0; transform: translateY(5px); }
+      to   { filter: blur(0px);  opacity: 1; transform: translateY(0); }
+    }
+    @keyframes atTextIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-ink antialiased">
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAV
+  ═══════════════════════════════════════════════════════ -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#ebebeb]">
+    <div class="max-w-5xl mx-auto px-6 md:px-10 h-14 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-black rounded-md flex items-center justify-center">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="5" cy="5" r="2.5" fill="white" />
+            <circle cx="10" cy="9" r="1.5" fill="white" opacity="0.6" />
+          </svg>
+        </div>
+        <span class="text-[15px] font-semibold tracking-tight">Fuji Tadeo</span>
+      </a>
+
+      <!-- Links -->
+      <div class="hidden md:flex items-center gap-8 text-[13px] text-muted font-[450]">
+        <a href="#programs" class="hover:text-ink transition">Programs</a>
+        <a href="#about" class="hover:text-ink transition">About</a>
+      </div>
+
+      <!-- CTA -->
+      <a href="https://visecoach.com/fuji" target="_blank"
+        class="text-[13px] bg-ink text-white font-medium px-5 py-2 rounded-full hover:bg-gray-800 transition">
+        Book a Session →
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════ -->
+  <section class="relative bg-white overflow-hidden" style="min-height: 600px;">
+
+    <!-- Background: Interactive Boxes -->
+    <div class="absolute inset-0" style="z-index:0;overflow:hidden;">
+      <div id="hero-boxes-inner" style="
+        position:absolute;left:25%;top:-25%;padding:16px;display:flex;
+        transform:translate(-40%,-60%) skewX(-48deg) skewY(14deg) scale(0.675) translateZ(0);
+        pointer-events:auto;
+      "></div>
+      <!-- White radial fade — fades boxes to white at edges, reveals center -->
+      <div style="
+        position:absolute;inset:0;background:white;pointer-events:none;
+        -webkit-mask-image:radial-gradient(ellipse 65% 65% at 50% 50%, transparent 25%, white 72%);
+        mask-image:radial-gradient(ellipse 65% 65% at 50% 50%, transparent 25%, white 72%);
+      "></div>
+    </div>
+
+    <!-- Right decoration: floating mini card widgets -->
+    <div class="absolute right-6 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-3 pointer-events-none"
+      style="width: 200px;">
+      <!-- Mini widget 1 -->
+      <div class="bg-white border border-[#e8e8e8] rounded-xl p-3.5 shadow-card">
+        <div class="text-[10px] text-muted mb-1.5 font-medium">Sessions completed</div>
+        <div class="text-[22px] font-bold text-ink tracking-tight">103</div>
+        <div class="flex items-center gap-1 mt-1">
+          <span class="text-green-500 text-[11px] font-semibold">↑ growing</span>
+          <span class="text-muted text-[10px]">since 2021</span>
+        </div>
+      </div>
+      <!-- Mini widget 2 -->
+      <div class="bg-ink rounded-xl p-3.5 shadow-card">
+        <div class="text-[10px] text-white/50 mb-1.5 font-medium">Client rating</div>
+        <div class="text-[20px] font-bold text-white tracking-tight">4.92 ★</div>
+        <div class="flex items-center gap-1 mt-1">
+          <span class="text-green-400 text-[11px] font-semibold">59 reviews</span>
+          <span class="text-white/40 text-[10px]">verified</span>
+        </div>
+      </div>
+      <!-- Mini widget 3 -->
+      <div class="bg-white border border-[#e8e8e8] rounded-xl p-3 shadow-card flex items-center gap-3">
+        <div class="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">
+          <div class="w-2 h-2 bg-green-500 rounded-full dot-pulse"></div>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold text-ink">Available now</div>
+          <div class="text-[10px] text-muted">Sessions open</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left decoration: mini testimonial card -->
+    <div class="absolute left-6 top-1/2 -translate-y-1/2 hidden lg:block pointer-events-none" style="width: 190px;">
+      <div class="bg-white border border-[#e8e8e8] rounded-xl p-4 shadow-card">
+        <div class="flex gap-0.5 mb-2">
+          <span class="text-yellow-400 text-[12px]">★★★★★</span>
+        </div>
+        <p class="text-[11px] text-muted leading-relaxed mb-2.5 italic">
+          "Fuji helped me see my blind spots and lead with much more confidence."
+        </p>
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 bg-ink rounded-full flex items-center justify-center text-white text-[9px] font-bold">AR
+          </div>
+          <div>
+            <div class="text-[10px] font-semibold text-ink">A. Rizky</div>
+            <div class="text-[9px] text-muted">Manager, Jakarta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="relative z-10 max-w-2xl mx-auto px-6 md:px-10 pt-24 pb-28 text-center">
+
+      <!-- Eyebrow -->
+      <div
+        class="inline-flex items-center gap-2 bg-white border border-[#e0e0e0] rounded-full px-3.5 py-1.5 text-[12px] text-muted font-medium mb-8 shadow-sm">
+        <span class="w-1.5 h-1.5 bg-green-500 rounded-full dot-pulse inline-block"></span>
+        Professional &amp; Leadership Coaching
+      </div>
+
+      <h1 class="text-[46px] md:text-[58px] font-extrabold leading-[1.05] tracking-[-2.5px] text-ink mb-6">
+        Unlock your<br />potential with<br />professional coaching.
+      </h1>
+
+      <p class="text-[16px] text-muted max-w-md mx-auto mb-10 leading-[1.75]">
+        Certified coaching grounded in real industry experience — helping leaders, managers, and professionals grow with
+        clarity and confidence.
+      </p>
+
+      <div class="flex items-center justify-center gap-3 flex-wrap">
+        <a href="https://visecoach.com/fuji" target="_blank"
+          class="bg-ink text-white text-[14px] font-semibold px-7 py-3.5 rounded-full hover:bg-gray-800 transition shadow-sm">
+          Book a free session →
+        </a>
+        <a href="#programs"
+          class="text-[14px] font-medium text-muted hover:text-ink transition border border-[#e0e0e0] px-6 py-3.5 rounded-full bg-white/70 hover:bg-white">
+          See programs
+        </a>
+      </div>
+
+      <!-- Social proof row -->
+      <div class="flex items-center justify-center gap-6 mt-10 text-[12px] text-muted">
+        <div class="flex items-center gap-1.5">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 6l3 3 5-5" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          4.92/5 avg rating
+        </div>
+        <div class="w-px h-3 bg-[#e0e0e0]"></div>
+        <div class="flex items-center gap-1.5">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 6l3 3 5-5" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Coaching since 2021
+        </div>
+        <div class="w-px h-3 bg-[#e0e0e0]"></div>
+        <div class="flex items-center gap-1.5">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 6l3 3 5-5" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          103+ sessions completed
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       STATS BAR
+  ═══════════════════════════════════════════════════════ -->
+  <section class="border-y border-[#ebebeb] bg-[#fafafa]">
+    <div
+      class="max-w-5xl mx-auto px-6 md:px-10 py-6 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-[#ebebeb]">
+      <div class="md:px-8 first:pl-0 text-center md:text-left py-4 md:py-0">
+        <div class="text-[28px] font-bold tracking-tight text-ink mb-0.5">4.92/5</div>
+        <div class="text-[12px] text-muted">Average client rating (59 reviews)</div>
+      </div>
+      <div class="md:px-8 text-center md:text-left py-4 md:py-0">
+        <div class="text-[28px] font-bold tracking-tight text-ink mb-0.5">2021</div>
+        <div class="text-[12px] text-muted">Certified professional coach since</div>
+      </div>
+      <div class="md:px-8 text-center md:text-left py-4 md:py-0">
+        <div class="text-[28px] font-bold tracking-tight text-ink mb-0.5">103+</div>
+        <div class="text-[12px] text-muted">Sessions completed across 44 clients</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PROGRAMS / CLIENT HIGHLIGHTS
+  ═══════════════════════════════════════════════════════ -->
+  <section id="programs" class="py-24 px-6 md:px-10">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="flex items-end justify-between mb-12">
+        <div>
+          <p class="text-[12px] font-semibold text-muted uppercase tracking-[0.1em] mb-2">Impact</p>
+          <h2 class="text-[32px] md:text-[38px] font-bold tracking-[-1px] leading-tight">
+            Coaching that drives<br />real results.
+          </h2>
+        </div>
+        <a href="https://visecoach.com/fuji" target="_blank"
+          class="hidden md:inline-flex items-center gap-1 text-[13px] font-medium text-muted hover:text-ink transition">
+          View all programs →
+        </a>
+      </div>
+
+      <!-- 2×2 Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Be a Successful Manager -->
+        <div class="glowing-card rounded-2xl" style="--glow-bw: 2px; --glow-spread: 40;">
+          <div class="glow-effect"></div>
+          <a href="https://visecoach.com/fuji" target="_blank"
+            class="case-card bg-[#0a0a0a] rounded-2xl overflow-hidden group cursor-pointer block"
+            style="min-height: 300px;">
+            <div class="relative h-full flex flex-col justify-between p-8">
+              <div class="absolute inset-0 opacity-[0.07]"
+                style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 22px 22px;">
+              </div>
+              <div class="relative flex items-center justify-between">
+                <span class="bg-white/10 text-white/60 text-[11px] font-medium px-3 py-1 rounded-full">Leadership</span>
+                <!-- Stat badge -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-1.5 text-right">
+                  <div class="text-[18px] font-bold text-white leading-none">4</div>
+                  <div class="text-[10px] text-white/40 mt-0.5">sessions</div>
+                </div>
+              </div>
+              <div class="relative">
+                <div class="text-white/30 text-[10px] font-semibold uppercase tracking-[0.12em] mb-2">Program 01</div>
+                <h3 class="text-[28px] font-bold text-white tracking-tight mb-2">Be a Successful Manager</h3>
+                <p class="text-[13px] text-white/50 leading-relaxed mb-5 max-w-xs">
+                  A structured 4-session program to help new and aspiring managers lead with confidence and clarity.
+                </p>
+                <div
+                  class="flex items-center gap-1.5 text-white/35 text-[12px] font-medium group-hover:text-white/65 transition">
+                  View program <span>→</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Eliminate Bad Habits -->
+        <div class="glowing-card rounded-2xl" style="--glow-bw: 2px; --glow-spread: 40;">
+          <div class="glow-effect"></div>
+          <a href="https://visecoach.com/fuji" target="_blank"
+            class="case-card bg-[#f5f5f5] rounded-2xl overflow-hidden group cursor-pointer border border-[#e8e8e8] block"
+            style="min-height: 300px;">
+            <div class="relative h-full flex flex-col justify-between p-8">
+              <div class="flex items-center justify-between relative">
+                <span
+                  class="bg-black/[0.07] text-ink/50 text-[11px] font-medium px-3 py-1 rounded-full">Self-Growth</span>
+                <div class="bg-white border border-[#e0e0e0] rounded-xl px-3 py-1.5 text-right shadow-sm">
+                  <div class="text-[18px] font-bold text-ink leading-none">Transform</div>
+                  <div class="text-[10px] text-muted mt-0.5">your routine</div>
+                </div>
+              </div>
+              <div>
+                <div class="text-ink/25 text-[10px] font-semibold uppercase tracking-[0.12em] mb-2">Program 02</div>
+                <h3 class="text-[28px] font-bold text-ink tracking-tight mb-2">Eliminate Bad Habits</h3>
+                <p class="text-[13px] text-muted leading-relaxed mb-5 max-w-xs">
+                  Identify and replace destructive patterns with empowering behaviours that stick for the long term.
+                </p>
+                <div
+                  class="flex items-center gap-1.5 text-muted text-[12px] font-medium group-hover:text-ink transition">
+                  View program <span>→</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Coaching for Executives -->
+        <div class="glowing-card rounded-2xl" style="--glow-bw: 2px; --glow-spread: 40;">
+          <div class="glow-effect"></div>
+          <a href="https://visecoach.com/fuji" target="_blank"
+            class="case-card rounded-2xl overflow-hidden group cursor-pointer border border-[#ebebeb] block"
+            style="min-height: 300px; background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);">
+            <div class="relative h-full flex flex-col justify-between p-8">
+              <div class="flex items-center justify-between relative">
+                <span
+                  class="bg-black/[0.07] text-ink/50 text-[11px] font-medium px-3 py-1 rounded-full">Executive</span>
+                <div class="bg-white border border-[#e0e0e0] rounded-xl px-3 py-1.5 text-right shadow-sm">
+                  <div class="text-[18px] font-bold text-ink leading-none">C-Suite</div>
+                  <div class="text-[10px] text-muted mt-0.5">& managers</div>
+                </div>
+              </div>
+              <div class="relative">
+                <div class="text-ink/25 text-[10px] font-semibold uppercase tracking-[0.12em] mb-2">Program 03</div>
+                <h3 class="text-[28px] font-bold text-ink tracking-tight mb-2">Coaching for Executives</h3>
+                <p class="text-[13px] text-muted leading-relaxed mb-5 max-w-xs">
+                  One-on-one coaching for senior leaders and managers ready to elevate their decision-making, presence, and impact.
+                </p>
+                <div
+                  class="flex items-center gap-1.5 text-muted text-[12px] font-medium group-hover:text-ink transition">
+                  View program <span>→</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- University Programs -->
+        <div class="glowing-card rounded-2xl" style="--glow-bw: 2px; --glow-spread: 40;">
+          <div class="glow-effect"></div>
+          <a href="https://visecoach.com/fuji" target="_blank"
+            class="case-card rounded-2xl overflow-hidden group cursor-pointer block"
+            style="min-height: 300px; background: linear-gradient(135deg, #111827 0%, #1f2937 100%);">
+            <div class="relative h-full flex flex-col justify-between p-8">
+              <div class="absolute top-0 right-0 w-48 h-48 rounded-full opacity-10"
+                style="background: radial-gradient(circle, #6366f1, transparent); transform: translate(30%, -30%);">
+              </div>
+              <div class="relative flex items-center justify-between">
+                <span class="bg-white/10 text-white/60 text-[11px] font-medium px-3 py-1 rounded-full">Academic</span>
+                <div class="bg-white/10 border border-white/10 rounded-xl px-3 py-1.5 text-right">
+                  <div class="text-[18px] font-bold text-white leading-none">6+</div>
+                  <div class="text-[10px] text-white/40 mt-0.5">institutions</div>
+                </div>
+              </div>
+              <div class="relative">
+                <div class="text-white/30 text-[10px] font-semibold uppercase tracking-[0.12em] mb-2">Client Highlight
+                  04</div>
+                <h3 class="text-[28px] font-bold text-white tracking-tight mb-2">University Programs</h3>
+                <p class="text-[13px] text-white/50 leading-relaxed mb-5 max-w-xs">
+                  Coaching sessions and workshops delivered across UMB, USNI, PolSub, UIC, UNJ, and UICI campuses.
+                </p>
+                <div
+                  class="flex items-center gap-1.5 text-white/35 text-[12px] font-medium group-hover:text-white/65 transition">
+                  Learn more <span>→</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SERVICES / WHAT I OFFER
+  ═══════════════════════════════════════════════════════ -->
+  <section class="bg-[#fafafa] border-y border-[#ebebeb] py-24 px-6 md:px-10">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="mb-14">
+        <p class="text-[12px] font-semibold text-muted uppercase tracking-[0.1em] mb-2">What I offer</p>
+        <h2 class="text-[32px] md:text-[38px] font-bold tracking-[-1px]">
+          Three disciplines.<br />One transformation.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Self-Growth Coaching -->
+        <div class="service-card glowing-card bg-white rounded-2xl p-7 border border-[#ebebeb] cursor-pointer"
+          style="--glow-bw: 1.5px; --glow-spread: 40;">
+          <div class="glow-effect"></div>
+          <div class="w-10 h-10 bg-ink rounded-xl flex items-center justify-center mb-5">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="7" stroke="white" stroke-width="1.5" />
+              <path d="M9 5v4l3 2" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="text-[17px] font-bold mb-2 tracking-tight">Self-Growth Coaching</h3>
+          <p class="text-[13px] text-muted leading-relaxed mb-5">
+            Discover your hidden strengths, overcome limiting beliefs, and build the confidence to reach your full
+            potential.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">Mindset</span>
+            <span class="tag">Goal Setting</span>
+            <span class="tag">Self-Awareness</span>
+          </div>
+        </div>
+
+        <!-- Leadership Coaching -->
+        <div class="service-card glowing-card bg-white rounded-2xl p-7 border border-[#ebebeb] cursor-pointer"
+          style="--glow-bw: 1.5px; --glow-spread: 40;">
+          <div class="glow-effect"></div>
+          <div class="w-10 h-10 bg-ink rounded-xl flex items-center justify-center mb-5">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="6" r="3.5" stroke="white" stroke-width="1.5" />
+              <path d="M3 16c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="white" stroke-width="1.5"
+                stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="text-[17px] font-bold mb-2 tracking-tight">Leadership Coaching</h3>
+          <p class="text-[13px] text-muted leading-relaxed mb-5">
+            For managers and executives ready to lead with greater impact, clarity, and genuine authority in their
+            teams.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">Management</span>
+            <span class="tag">Team Leadership</span>
+            <span class="tag">Decision Making</span>
+          </div>
+        </div>
+
+        <!-- Performance Coaching -->
+        <div class="service-card glowing-card bg-white rounded-2xl p-7 border border-[#ebebeb] cursor-pointer"
+          style="--glow-bw: 1.5px; --glow-spread: 40;">
+          <div class="glow-effect"></div>
+          <div class="w-10 h-10 bg-ink rounded-xl flex items-center justify-center mb-5">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M3 13l4-5 3 3 3-5 3 2" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 class="text-[17px] font-bold mb-2 tracking-tight">Performance Coaching</h3>
+          <p class="text-[13px] text-muted leading-relaxed mb-5">
+            Optimize your habits, focus, and daily systems to consistently deliver results at work and in life.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">Habits</span>
+            <span class="tag">Productivity</span>
+            <span class="tag">Results</span>
+          </div>
+        </div>
+
+        <!-- Industry Expertise -->
+        <div class="service-card glowing-card bg-white rounded-2xl p-7 border border-[#ebebeb] cursor-pointer"
+          style="--glow-bw: 1.5px; --glow-spread: 40;">
+          <div class="glow-effect"></div>
+          <div class="w-10 h-10 bg-ink rounded-xl flex items-center justify-center mb-5">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <rect x="2" y="10" width="4" height="6" rx="1" fill="white" opacity="0.5" />
+              <rect x="7" y="7" width="4" height="9" rx="1" fill="white" opacity="0.75" />
+              <rect x="12" y="3" width="4" height="13" rx="1" fill="white" />
+            </svg>
+          </div>
+          <h3 class="text-[17px] font-bold mb-2 tracking-tight">Industry Expertise</h3>
+          <p class="text-[13px] text-muted leading-relaxed mb-5">
+            A unique manufacturing and industrial background — including precious metals at PT ANTAM — gives my coaching
+            real-world grounding.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">Manufacturing</span>
+            <span class="tag">PT ANTAM</span>
+            <span class="tag">LBMA Certified</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TESTIMONIALS – ANIMATED STACK
+  ═══════════════════════════════════════════════════════ -->
+  <section class="py-24 px-6 md:px-10">
+    <div class="max-w-5xl mx-auto">
+
+      <p class="text-[12px] font-semibold text-muted uppercase tracking-[0.1em] mb-2">Testimonials</p>
+      <h2 class="text-[32px] md:text-[38px] font-bold tracking-[-1px] leading-tight mb-16">
+        Words from<br/>Happy Clients
+      </h2>
+
+      <div class="max-w-4xl mx-auto">
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+
+          <!-- Left: stacked images (built by JS) -->
+          <div id="at-images" style="position:relative;height:340px;"></div>
+
+          <!-- Right: text + controls -->
+          <div style="display:flex;flex-direction:column;justify-content:space-between;padding:16px 0;min-height:340px;">
+            <div id="at-text" style="animation:atTextIn 0.25s ease-in-out;">
+              <h3 id="at-name" style="font-size:22px;font-weight:700;color:#0a0a0a;margin:0 0 4px;"></h3>
+              <p id="at-role" style="font-size:13px;color:#888;margin:0 0 14px;"></p>
+              <p id="at-stars" style="font-size:16px;color:#facc15;letter-spacing:2px;margin:0 0 18px;"></p>
+              <p id="at-quote" style="font-size:15px;color:#555;line-height:1.8;margin:0;font-style:italic;"></p>
+            </div>
+            <div style="display:flex;gap:12px;padding-top:40px;">
+              <button id="at-prev" style="width:28px;height:28px;border-radius:9999px;background:#f0f0f0;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s;" onmouseover="this.style.background='#ddd'" onmouseout="this.style.background='#f0f0f0'">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button id="at-next" style="width:28px;height:28px;border-radius:9999px;background:#f0f0f0;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s;" onmouseover="this.style.background='#ddd'" onmouseout="this.style.background='#f0f0f0'">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+        </div><!-- /grid -->
+      </div><!-- /max-w-4xl -->
+
+    </div><!-- /max-w-5xl -->
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       ABOUT / FUJI
+  ═══════════════════════════════════════════════════════ -->
+  <section id="about" class="bg-[#fafafa] border-y border-[#ebebeb] py-24 px-6 md:px-10">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+
+        <!-- Photo side -->
+        <div class="relative" style="max-width: 380px;">
+          <!-- Main photo card -->
+          <div class="rounded-2xl overflow-hidden shadow-card bg-[#0a0a0a]" style="aspect-ratio: 3/4;">
+            <img src="https://d3gn5azqi0rw3k.cloudfront.net/images/user/avatar/17837-fuji-fahrizki-tadeo1690270887.jpg"
+              alt="Fuji Fahrizki Tadeo" class="w-full h-full object-cover" />
+          </div>
+          <!-- Floating stat badge -->
+          <div class="absolute -bottom-5 -right-5 bg-white border border-[#e0e0e0] rounded-2xl px-5 py-4 shadow-card">
+            <div class="text-[11px] text-muted uppercase tracking-wide mb-1 font-semibold">Coaching since</div>
+            <div class="text-[22px] font-extrabold text-ink tracking-tight">2021</div>
+          </div>
+          <!-- Second floating badge top left -->
+          <div class="absolute -top-4 -left-4 bg-ink text-white rounded-xl px-4 py-2.5 shadow-md">
+            <div class="text-[10px] text-white/50 uppercase tracking-wide mb-0.5">Avg rating</div>
+            <div class="text-[14px] font-bold">4.92 ★</div>
+          </div>
+        </div>
+
+        <!-- Bio side -->
+        <div>
+          <p class="text-[12px] font-semibold text-muted uppercase tracking-[0.1em] mb-3">About</p>
+          <h2 class="text-[30px] md:text-[36px] font-bold tracking-[-1px] leading-tight mb-6">
+            Where industry<br />meets coaching.
+          </h2>
+          <div class="space-y-4 text-[14px] text-muted leading-[1.8]">
+            <p>
+              Fuji Fahrizki Tadeo is a Certified Professional Coach and Industrial Product Department Head at
+              <strong class="text-ink">PT ANTAM Tbk</strong>, one of Indonesia's leading mining companies.
+              He graduated from the <strong class="text-ink">Bandung Institute of Technology (ITB)</strong> and
+              has deep expertise in precious metals production and LBMA compliance.
+            </p>
+            <p>
+              Since 2021, Fuji has coached executives and professionals at many companies including PT Chevron Pacific
+              Indonesia,
+              Pelindo, Mayapada Hospital and many others.
+              multiple universities across Indonesia — bringing the same operational discipline from manufacturing
+              into transformational coaching for leaders and teams.
+            </p>
+          </div>
+
+          <!-- Credential pills -->
+          <div class="flex flex-wrap gap-2 mt-7">
+            <span class="tag">🎓 ITB Graduate</span>
+            <span class="tag">🏭 PT ANTAM Dept Head</span>
+            <span class="tag">🏅 CPC Certified</span>
+            <span class="tag">🇮🇩 Jakarta, Indonesia</span>
+          </div>
+
+          <div class="mt-8">
+            <a href="https://visecoach.com/fuji" target="_blank"
+              class="inline-flex items-center gap-2 bg-ink text-white text-[13px] font-semibold px-6 py-3 rounded-full hover:bg-gray-800 transition">
+              Book a coaching session →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CTA SECTION
+  ═══════════════════════════════════════════════════════ -->
+  <section class="py-28 px-6 md:px-10">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-[12px] font-semibold text-muted uppercase tracking-[0.1em] mb-4">Get started</p>
+      <h2 class="text-[36px] md:text-[48px] font-extrabold tracking-[-2px] leading-[1.08] mb-6">
+        Ready to unlock<br />your potential?
+      </h2>
+      <p class="text-[15px] text-muted mb-10 leading-[1.7] max-w-md mx-auto">
+        Book a free thirty-minute discovery session. I'll help you identify your biggest growth opportunity and the
+        right coaching approach for you.
+      </p>
+      <a href="https://visecoach.com/fuji" target="_blank"
+        class="inline-block bg-ink text-white text-[15px] font-semibold px-9 py-4 rounded-full hover:bg-gray-800 transition shadow-sm">
+        Book your free session →
+      </a>
+      <div class="mt-5 text-[12px] text-muted">No commitment. Just clarity.</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer class="border-t border-[#ebebeb] py-10 px-6 md:px-10">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-5 h-5 bg-black rounded-md flex items-center justify-center">
+          <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+            <circle cx="5" cy="5" r="2.5" fill="white" />
+            <circle cx="10" cy="9" r="1.5" fill="white" opacity="0.6" />
+          </svg>
+        </div>
+        <span class="text-[14px] font-semibold">Fuji Tadeo</span>
+      </div>
+
+      <div class="flex items-center gap-6 text-[12px] text-muted">
+        <a href="https://www.linkedin.com/in/fujifahrizkitadeo/" target="_blank"
+          class="hover:text-ink transition">LinkedIn</a>
+        <a href="https://visecoach.com/fuji" target="_blank" class="hover:text-ink transition">Visecoach</a>
+      </div>
+
+      <div class="text-[12px] text-subtle">© 2025 Fuji Fahrizki Tadeo. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+      (function () {
+        const PROXIMITY = 64;
+        const INACTIVE_ZONE = 0.01;
+        const MOVE_DURATION = 800; // ms
+
+        const states = new WeakMap();
+
+        function easeOutExpo(t) {
+          return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+        }
+
+        function animateAngle(el, from, to) {
+          const s = states.get(el);
+          if (!s) return;
+          if (s.animTimer) cancelAnimationFrame(s.animTimer);
+          const t0 = performance.now();
+          function step(now) {
+            const p = Math.min((now - t0) / MOVE_DURATION, 1);
+            const val = from + (to - from) * easeOutExpo(p);
+            s.currentAngle = val;
+            el.style.setProperty('--glow-start', val.toFixed(2));
+            if (p < 1) s.animTimer = requestAnimationFrame(step);
+          }
+          s.animTimer = requestAnimationFrame(step);
+        }
+
+        function onPointerMove(e) {
+          const mx = e.clientX, my = e.clientY;
+          document.querySelectorAll('.glowing-card').forEach(el => {
+            if (!states.has(el)) states.set(el, { currentAngle: 0, animTimer: null, rafTimer: null });
+            const s = states.get(el);
+            if (s.rafTimer) cancelAnimationFrame(s.rafTimer);
+            s.rafTimer = requestAnimationFrame(() => {
+              const { left, top, width, height } = el.getBoundingClientRect();
+              const cx = left + width * 0.5, cy = top + height * 0.5;
+              const dist = Math.hypot(mx - cx, my - cy);
+              const inactiveR = 0.5 * Math.min(width, height) * INACTIVE_ZONE;
+              if (dist < inactiveR) { el.style.setProperty('--glow-active', '0'); return; }
+              const active = mx > left - PROXIMITY && mx < left + width + PROXIMITY &&
+                my > top - PROXIMITY && my < top + height + PROXIMITY;
+              el.style.setProperty('--glow-active', active ? '1' : '0');
+              if (!active) return;
+              const target = (180 * Math.atan2(my - cy, mx - cx)) / Math.PI + 90;
+              const diff = ((target - s.currentAngle + 180) % 360) - 180;
+              animateAngle(el, s.currentAngle, s.currentAngle + diff);
+            });
+          });
+        }
+
+        document.body.addEventListener('pointermove', onPointerMove, { passive: true });
+      })();
+
+    // ── Background Boxes (hero section) ────────────────────
+    (function () {
+      const inner = document.getElementById('hero-boxes-inner');
+      if (!inner) return;
+
+      const STRIPS = 110; // flex-direction columns
+      const ROWS = 72;  // rows per strip
+      const BORDER = '#ebebeb';
+      const PLUS = '#e2e8f0';
+      const COLORS = ['#7dd3fc', '#f9a8d4', '#86efac', '#fde047',
+        '#fca5a5', '#d8b4fe', '#93c5fd', '#a5b4fc', '#c4b5fd'];
+
+      const rand = () => COLORS[Math.floor(Math.random() * COLORS.length)];
+
+      // Build DOM with DocumentFragment for one-shot append
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < STRIPS; i++) {
+        const strip = document.createElement('div');
+        strip.style.cssText = `width:64px;flex-shrink:0;border-left:1px solid ${BORDER};`;
+
+        for (let j = 0; j < ROWS; j++) {
+          const box = document.createElement('div');
+          box.className = 'hbox';
+          box.style.cssText =
+            `width:64px;height:32px;border-right:1px solid ${BORDER};` +
+            `border-top:1px solid ${BORDER};position:relative;box-sizing:border-box;` +
+            `transition:background-color 1s ease;`;
+
+          // "+" icon at every even intersection
+          if (j % 2 === 0 && i % 2 === 0) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('fill', 'none');
+            svg.style.cssText =
+              `position:absolute;height:24px;width:40px;top:-14px;left:-22px;pointer-events:none;`;
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            path.setAttribute('d', 'M12 6v12m6-6H6');
+            path.setAttribute('stroke', PLUS);
+            path.setAttribute('stroke-width', '1');
+            svg.appendChild(path);
+            box.appendChild(svg);
+          }
+
+          strip.appendChild(box);
+        }
+        frag.appendChild(strip);
+      }
+      inner.appendChild(frag);
+
+      // Listen on the entire hero section — works even when cursor is over text/content
+      // elementsFromPoint returns ALL elements at a point, including those behind others
+      const heroSection = inner.closest('section');
+      let lastBox = null;
+
+      heroSection.addEventListener('pointermove', (e) => {
+        const els = document.elementsFromPoint(e.clientX, e.clientY);
+        const box = els.find(el => el.classList && el.classList.contains('hbox'));
+        if (!box || box === lastBox) return;
+
+        // Instantly color the box now under the cursor
+        box.style.transition = 'none';
+        box.style.backgroundColor = rand();
+
+        // Let the previous box fade out
+        if (lastBox) {
+          lastBox.style.transition = 'background-color 1s ease';
+          lastBox.style.backgroundColor = '';
+        }
+        lastBox = box;
+      });
+
+      // Clean up when cursor leaves the hero section entirely
+      heroSection.addEventListener('pointerleave', () => {
+        if (lastBox) {
+          lastBox.style.transition = 'background-color 1s ease';
+          lastBox.style.backgroundColor = '';
+          lastBox = null;
+        }
+      });
+    })();
+
+    // ── Animated Testimonials ─────────────────────────────
+    (function () {
+      const testimonials = [
+        {
+          name: 'Dr. Marcilia Rizka Aryadi',
+          designation: 'Healthcare Professional',
+          quote: 'Pak Fuji was a very communicative and friendly coach, but still delivered the coaching message well.',
+          src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          name: 'Estiana Retno Pratiwi',
+          designation: 'Head of R&D and Laboratory',
+          quote: 'Coach membantu saya menemukan sudut pandang baru dan mengingatkan tujuan "noble purpose" sebagai individu maupun sebagai leader di perusahaan.',
+          src: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          name: 'Affan Andhana Sh, M.Mar',
+          designation: 'Maritime Professional',
+          quote: 'All the coaching sessions were interesting and make me more open minded.',
+          src: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          name: 'Ragendra Azam Muttaqien',
+          designation: 'Manager Planning & Performance',
+          quote: 'Sessions were very engaging and friendly. Coach Fuji\'s knowledge sharing added real value to my daily work as a manager.',
+          src: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          name: 'Slamet Priyanto',
+          designation: 'Professional',
+          quote: 'Coaching with Coach Fuji helped me develop my leadership potential and build the capabilities I need in my workplace.',
+          src: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          name: 'Ade Djieneka',
+          designation: 'PPI Taiwan Student',
+          quote: 'Coach Fuji has always been amazing. He is humble and provides valuable lessons. I felt we were at the same level to learn as a partner — which to me is an important thing.',
+          src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          name: 'Theresia Winardi',
+          designation: 'Entrepreneur',
+          quote: 'Coach Fuji memberikan kebebasan dalam menentukan topik. Teori dan contoh praktiknya disampaikan dengan jelas dan terarah — punya hati untuk melayani dan membantu.',
+          src: 'https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          name: 'Dita Arum Sitti Hajar',
+          designation: 'Department Head',
+          quote: 'Saya merasa terbantu dalam menyadari problem, posisi, dan goals saya di dalam konflik.',
+          src: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          name: 'Raden Nur Dias Muhammad',
+          designation: 'PPIC Manager',
+          quote: 'Terima kasih sudah membuka pikiran untuk terus tumbuh, Coach. Your job is not your career.',
+          src: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80',
+        },
+      ];
+
+      const imgWrap  = document.getElementById('at-images');
+      const nameEl   = document.getElementById('at-name');
+      const roleEl   = document.getElementById('at-role');
+      const starsEl  = document.getElementById('at-stars');
+      const quoteEl  = document.getElementById('at-quote');
+      const textWrap = document.getElementById('at-text');
+      const prevBtn = document.getElementById('at-prev');
+      const nextBtn = document.getElementById('at-next');
+
+      let active = 0, autoTimer;
+
+      // Build image stack elements
+      const imgs = testimonials.map((t) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'position:absolute;inset:0;border-radius:24px;overflow:hidden;' +
+          'transition:opacity 0.4s ease,transform 0.4s ease;transform-origin:bottom center;';
+        const img = document.createElement('img');
+        img.src = t.src;
+        img.alt = t.name;
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center;draggable:false;';
+        div.appendChild(img);
+        imgWrap.appendChild(div);
+        return div;
+      });
+
+      function randomRotate() { return (Math.random() * 20 - 10).toFixed(1); }
+
+      function updateImages() {
+        imgs.forEach((div, i) => {
+          if (i === active) {
+            div.style.opacity = '1';
+            div.style.zIndex = '999';
+            // trigger bounce: reset then re-apply
+            div.style.animation = 'none';
+            void div.offsetWidth;
+            div.style.transform = 'scale(1) rotate(0deg)';
+            div.style.animation = 'atBounce 0.5s ease-in-out';
+          } else {
+            div.style.opacity = '0.7';
+            div.style.transform = 'scale(0.95) rotate(' + randomRotate() + 'deg)';
+            div.style.zIndex = String(testimonials.length + 2 - i);
+            div.style.animation = 'none';
+          }
+        });
+      }
+
+      function updateText() {
+        // reset animation
+        textWrap.style.animation = 'none';
+        void textWrap.offsetWidth;
+        textWrap.style.animation = 'atTextIn 0.25s ease-in-out';
+
+        const t = testimonials[active];
+        nameEl.textContent = t.name;
+        roleEl.textContent = t.designation;
+        starsEl.textContent = '★'.repeat(t.rating || 5);
+
+        // word-by-word blur reveal
+        quoteEl.innerHTML = '';
+        t.quote.split(' ').forEach(function(word, i) {
+          const span = document.createElement('span');
+          span.textContent = word + '\u00a0';
+          span.style.cssText = 'display:inline-block;animation:atWordIn 0.2s ease-in-out ' +
+            (0.02 * i).toFixed(2) + 's both;';
+          quoteEl.appendChild(span);
+        });
+      }
+
+      function goTo(i) {
+        active = ((i % testimonials.length) + testimonials.length) % testimonials.length;
+        updateImages();
+        updateText();
+      }
+
+      function resetAuto() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(function() { goTo(active + 1); }, 6000);
+      }
+
+      prevBtn.addEventListener('click', function() { goTo(active - 1); resetAuto(); });
+      nextBtn.addEventListener('click', function() { goTo(active + 1); resetAuto(); });
+
+      goTo(0);
+      resetAuto();
+    })();
+  </script>
+</body>
+
+</html>
